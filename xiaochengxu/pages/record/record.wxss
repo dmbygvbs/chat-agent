@@ -1,0 +1,89 @@
+.record-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tab-bar {
+  display: flex;
+  margin: 0 32rpx 12rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  border-bottom: 3rpx solid transparent;
+  font-weight: 500;
+}
+
+.tab-item.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.record-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.steps-card {
+  margin: 12rpx 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+}
+
+.steps-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.steps-value {
+  font-size: 44rpx;
+  color: var(--color-primary);
+}
+
+.steps-kcal {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.section-title {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  padding: 16rpx 32rpx;
+  display: block;
+}
+
+.ex-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  margin: 0 16rpx 8rpx;
+  background: var(--bg-card);
+  border-radius: 16rpx;
+  box-shadow: 0 1rpx 8rpx var(--color-shadow);
+}
+
+.ex-info { flex: 1; }
+.ex-name { font-size: 26rpx; color: var(--color-text-primary); display: block; }
+.ex-duration { font-size: 22rpx; color: var(--color-text-secondary); margin-top: 4rpx; }
+.ex-kcal { margin-right: 16rpx; font-size: 22rpx; color: var(--color-text-secondary); }
+.ex-del {
+  width: 44rpx; height: 44rpx;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-danger); font-size: 28rpx;
+}
+
+.exercise-total {
+  text-align: center;
+  padding: 16rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}

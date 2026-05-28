@@ -1,0 +1,88 @@
+/** 轻减 · 小清新风全局样式 **/
+
+page {
+  --bg-primary: #F5F6FA;
+  --bg-card: #FFFFFF;
+  --color-primary: #6ECF8F;
+  --color-secondary-purple: #C4A6FF;
+  --color-secondary-blue: #7EB8FF;
+  --color-warning: #FFB74D;
+  --color-danger: #FF7B7B;
+  --color-success: #6ECF8F;
+  --color-text-primary: #3D4C5C;
+  --color-text-secondary: #96A3B6;
+  --color-border: #EBEEF3;
+  --color-shadow: rgba(0, 0, 0, 0.06);
+  --radius-card: 20rpx;
+  --font-mono: -apple-system, BlinkMacSystemFont, sans-serif;
+
+  height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 卡片基类 */
+.card-glow {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2rpx 16rpx var(--color-shadow);
+  padding: 24rpx;
+  margin: 16rpx;
+  box-sizing: border-box;
+}
+
+/* 高亮文字 */
+.text-glow {
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+/* 数字 */
+.num-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 1rpx;
+  font-weight: 600;
+}
+
+/* 可滚动区域 */
+.scrollarea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 8rpx;
+  background: #EEF1F5;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+}
+
+.progress-fill.carb {
+  background: linear-gradient(90deg, #6ECF8F, #4CB878);
+}
+
+.progress-fill.protein {
+  background: linear-gradient(90deg, #C4A6FF, #A07CEE);
+}
+
+.progress-fill.fat {
+  background: linear-gradient(90deg, #7EB8FF, #5A9AEE);
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: 16rpx 0;
+}

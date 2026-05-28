@@ -1,0 +1,36 @@
+<view class="exercise-form card-glow">
+  <text class="form-title">记录运动</text>
+
+  <view class="type-selector">
+    <view
+      class="type-item {{selectedType === item.key ? 'active' : ''}}"
+      wx:for="{{exerciseTypes}}"
+      wx:key="key"
+      data-type="{{item.key}}"
+      bindtap="onTypeChange"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="duration-input">
+    <text class="input-label">运动时长（分钟）</text>
+    <input
+      class="num-input num-mono"
+      type="number"
+      placeholder="输入分钟数"
+      value="{{durationMin}}"
+      bindinput="onDurationInput"
+    />
+  </view>
+
+  <view class="estimate-display" wx:if="{{estimatedKcal > 0}}">
+    <text class="estimate-label">预估消耗</text>
+    <text class="estimate-value num-mono text-glow">{{estimatedKcal}}</text>
+    <text class="estimate-unit"> kcal</text>
+  </view>
+
+  <view class="submit-btn {{estimatedKcal > 0 ? 'active' : ''}}" bindtap="onSubmit">
+    <text>记录</text>
+  </view>
+</view>

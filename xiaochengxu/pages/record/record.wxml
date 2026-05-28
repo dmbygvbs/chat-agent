@@ -1,0 +1,91 @@
+<view class="record-page">
+  <navigation-bar title="记录舱" back="{{true}}" color="#3D4C5C" background="#FFFFFF"></navigation-bar>
+
+  <!-- 日期选择 -->
+  <date-switcher date="{{selectedDate}}" bind:change="onDateChange"></date-switcher>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'diet' ? 'active' : ''}}" data-tab="diet" bindtap="onTabChange">
+      <text>饮食记录</text>
+    </view>
+    <view class="tab-item {{activeTab === 'exercise' ? 'active' : ''}}" data-tab="exercise" bindtap="onTabChange">
+      <text>运动记录</text>
+    </view>
+  </view>
+
+  <!-- 饮食记录 -->
+  <scroll-view class="record-content" scroll-y wx:if="{{activeTab === 'diet'}}">
+    <meal-card
+      wx:for="{{mealTypes}}" wx:key="key"
+      mealType="{{item.key}}"
+      mealLabel="{{item.label}}"
+      foods="{{mealData[item.key].foods}}"
+      expanded="{{mealData[item.key].expanded}}"
+      bind:addFood="onAddFood"
+      bind:deleteFood="onDeleteFood"
+    ></meal-card>
+    <view style="height: 200rpx;"></view>
+  </scroll-view>
+
+  <!-- 运动记录 -->
+  <scroll-view class="record-content" scroll-y wx:else>
+    <view class="steps-card card-glow">
+      <view class="steps-header">
+        <text class="steps-label">今日步数</text>
+        <text class="steps-value num-mono" style="color: #69F0AE;">{{todaySteps}}</text>
+      </view>
+      <text class="steps-kcal" wx:if="{{stepCalories > 0}}">
+        额外消耗 <text class="num-mono" style="color: #FF9100;">{{stepCalories}}</text> kcal
+      </text>
+    </view>
+
+    <exercise-form bind:submit="onExerciseSubmit"></exercise-form>
+
+    <view class="exercise-list" wx:if="{{exerciseList.length > 0}}">
+      <text class="section-title">今日运动记录</text>
+      <view class="ex-item" wx:for="{{exerciseList}}" wx:key="id">
+        <view class="ex-info">
+          <text class="ex-name">{{item.exercise_name}}</text>
+          <text class="ex-duration">{{item.duration_min}} 分钟</text>
+        </view>
+        <view class="ex-kcal">
+          <text class="num-mono" style="color: #FF9100;">{{item.estimated_kcal}}</text>
+          <text> kcal</text>
+        </view>
+        <view class="ex-del" data-id="{{item.id}}" bindtap="onDeleteExercise">
+          <text>×</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="exercise-total" wx:if="{{exerciseTotalKcal > 0}}">
+      <text>运动总消耗 </text>
+      <text class="num-mono text-glow">{{exerciseTotalKcal}}</text>
+      <text> kcal</text>
+    </view>
+
+    <view style="height: 200rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部营养素栏 (饮食标签) -->
+  <view wx:if="{{activeTab === 'diet'}}">
+    <nutrient-bar stats="{{dietStats}}"></nutrient-bar>
+  </view>
+
+  <!-- 食物搜索面板 -->
+  <food-search
+    visible="{{showFoodSearch}}"
+    mealType="{{searchTargetMeal}}"
+    bind:close="onCloseFoodSearch"
+    bind:selectFood="onSelectFood"
+  ></food-search>
+
+  <!-- 重量输入 -->
+  <weight-input
+    visible="{{showWeightInput}}"
+    food="{{selectedFood}}"
+    bind:close="onCloseWeightInput"
+    bind:confirmWeight="onConfirmWeight"
+  ></weight-input>
+</view>

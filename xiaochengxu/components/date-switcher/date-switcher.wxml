@@ -1,0 +1,12 @@
+<view class="date-switcher">
+  <view class="date-arrow" bindtap="onPrev">
+    <text class="arrow-icon">〈</text>
+  </view>
+  <view class="date-center" bindtap="onToday">
+    <text class="date-text">{{displayDate}}</text>
+    <text class="weekday-text">{{weekDay}}</text>
+  </view>
+  <view class="date-arrow {{isToday ? 'disabled' : ''}}" bindtap="onNext">
+    <text class="arrow-icon">></text>
+  </view>
+</view>

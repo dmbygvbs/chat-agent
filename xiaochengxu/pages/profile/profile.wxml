@@ -1,0 +1,156 @@
+<view class="profile-page">
+  <navigation-bar title="核心" back="{{false}}" color="#3D4C5C" background="#FFFFFF"></navigation-bar>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <!-- 用户头部 -->
+    <view class="profile-header card-glow">
+      <view class="avatar-ring">
+        <image class="avatar-img" src="https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0" mode="aspectFill"></image>
+      </view>
+      <view class="profile-info">
+        <text class="profile-budget num-mono text-glow" wx:if="{{hasSetup}}">{{userProfile.daily_calorie_budget}}</text>
+        <text class="profile-budget-label" wx:if="{{hasSetup}}">kcal / 天</text>
+        <text class="profile-budget-label" wx:else>请先设置数据</text>
+      </view>
+    </view>
+
+    <!-- 身体数据设置 -->
+    <view class="section card-glow">
+      <text class="section-title">身体数据</text>
+
+      <view class="form-row">
+        <text class="form-label">性别</text>
+        <view class="gender-selector">
+          <view class="gender-btn {{setupForm.gender === 'male' ? 'active' : ''}}" data-gender="male" bindtap="onGenderChange">
+            <text>男</text>
+          </view>
+          <view class="gender-btn {{setupForm.gender === 'female' ? 'active' : ''}}" data-gender="female" bindtap="onGenderChange">
+            <text>女</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">年龄</text>
+        <input class="form-input num-mono" type="number" placeholder="岁" value="{{setupForm.age}}" bindinput="onAgeInput" />
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">身高</text>
+        <view class="input-with-unit">
+          <input class="form-input num-mono" type="digit" placeholder="cm" value="{{setupForm.heightCm}}" bindinput="onHeightInput" />
+          <text class="unit-text">cm</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">当前体重</text>
+        <view class="input-with-unit">
+          <input class="form-input num-mono" type="digit" placeholder="kg" value="{{setupForm.currentWeightKg}}" bindinput="onCurrentWeightInput" />
+          <text class="unit-text">kg</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">目标体重</text>
+        <view class="input-with-unit">
+          <input class="form-input num-mono" type="digit" placeholder="kg" value="{{setupForm.targetWeightKg}}" bindinput="onTargetWeightInput" />
+          <text class="unit-text">kg</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">活动水平</text>
+        <view class="activity-selector">
+          <view class="act-btn {{setupForm.activityLevel === item.key ? 'active' : ''}}"
+            wx:for="{{activityOptions}}" wx:key="key" data-level="{{item.key}}" bindtap="onActivityChange">
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="calc-btn" bindtap="onCalculate">
+        <text>计算并保存</text>
+      </view>
+
+      <!-- 计算结果 -->
+      <view class="calc-result" wx:if="{{calculated.budget > 0}}">
+        <view class="result-item">
+          <text class="result-label">基础代谢 (BMR)</text>
+          <text class="result-value num-mono">{{calculated.bmr}} kcal</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">每日消耗 (TDEE)</text>
+          <text class="result-value num-mono">{{calculated.tdee}} kcal</text>
+        </view>
+        <view class="result-item highlight">
+          <text class="result-label">热量预算</text>
+          <text class="result-value num-mono text-glow">{{calculated.budget}} kcal</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 体重日志入口 -->
+    <view class="section card-glow" bindtap="onGoWeightDetail">
+      <view class="menu-item">
+        <text>体重日志</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 提醒设置 -->
+    <view class="section card-glow">
+      <text class="section-title">提醒设置</text>
+      <view class="remind-row" wx:for="{{['breakfast','lunch','dinner','exercise','weigh_in']}}" wx:key="*this" data-key="{{item}}" bindtap="onReminderChange">
+        <text>{{item === 'breakfast' ? '早餐提醒' : item === 'lunch' ? '午餐提醒' : item === 'dinner' ? '晚餐提醒' : item === 'exercise' ? '运动提醒' : '称重提醒'}}</text>
+        <view class="switch {{reminders[item] ? 'on' : 'off'}}">
+          <view class="switch-knob"></view>
+        </view>
+      </view>
+      <view class="remind-subscribe" bindtap="onRequestReminder">
+        <text>开启微信提醒</text>
+      </view>
+    </view>
+
+    <!-- 数据导出 -->
+    <view class="section card-glow">
+      <view class="menu-item" bindtap="onExport">
+        <text>导出周报</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="section card-glow">
+      <text class="about-text">轻减 v1.0.0</text>
+      <text class="about-desc">数据终端式极简减脂工具</text>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+
+  <!-- 免责声明弹窗 -->
+  <view class="disclaimer-mask" wx:if="{{showDisclaimer}}">
+    <view class="disclaimer-card">
+      <text class="disclaimer-title">健康免责声明</text>
+      <text class="disclaimer-content">本小程序提供的热量计算和建议仅供参考，不构成医疗建议。在开始任何减重计划前，建议咨询专业医生或营养师。每日热量预算设有安全下限，不会低于安全值。</text>
+      <view class="disclaimer-btn" bindtap="onAcceptDisclaimer">
+        <text>我知道了</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出结果显示 -->
+  <view class="export-mask" wx:if="{{showExport}}">
+    <view class="export-card">
+      <text class="export-title">周报</text>
+      <scroll-view class="export-content" scroll-y>
+        <text>{{exportResult}}</text>
+      </scroll-view>
+      <view class="export-actions">
+        <view class="export-btn" bindtap="onCopyExport"><text>复制</text></view>
+        <view class="export-btn primary" bindtap="onCloseExport"><text>关闭</text></view>
+      </view>
+    </view>
+  </view>
+</view>

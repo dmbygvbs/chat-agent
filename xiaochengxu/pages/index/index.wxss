@@ -1,0 +1,152 @@
+.dashboard-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.setup-banner {
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.setup-text {
+  font-size: 28rpx;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.setup-btn {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 16rpx 48rpx;
+  border-radius: 28rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.top-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+}
+
+.status-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.status-date {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.status-weekday {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-left: 16rpx;
+}
+
+.streak-badge {
+  background: var(--color-primary);
+  border-radius: 24rpx;
+  padding: 8rpx 24rpx;
+}
+
+.streak-text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.ring-section {
+  display: flex;
+  justify-content: center;
+  padding: 8rpx 0;
+}
+
+.side-cards {
+  display: flex;
+  padding: 0 32rpx;
+  gap: 24rpx;
+}
+
+.side-left, .side-right {
+  flex: 1;
+}
+
+.step-kcal-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  margin-top: 4rpx;
+}
+
+.weight-card {
+  margin: 24rpx 32rpx;
+}
+
+.weight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.weight-title {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.weight-more {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.weight-values {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.weight-current {
+  font-size: 44rpx;
+  color: var(--color-primary);
+}
+
+.weight-target {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.weight-unit {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.weight-sep {
+  font-size: 28rpx;
+  color: #D0D5DD;
+  margin: 0 8rpx;
+}
+
+.weight-trend {
+  margin-top: 8rpx;
+}
+
+.weight-empty {
+  padding: 32rpx 0;
+  text-align: center;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}

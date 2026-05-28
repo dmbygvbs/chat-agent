@@ -1,0 +1,112 @@
+<view class="dashboard-page">
+  <navigation-bar title="轻减" back="{{false}}" color="#3D4C5C" background="#FFFFFF"></navigation-bar>
+
+  <!-- 加载中 -->
+  <hex-loading visible="{{loading}}" text="数据加载中..."></hex-loading>
+
+  <!-- 未设置提示 -->
+  <view class="setup-banner card-glow" wx:if="{{!hasSetup && !loading}}">
+    <text class="setup-text">欢迎使用轻减，请先设置你的身体数据</text>
+    <view class="setup-btn" bindtap="onGoSetup">
+      <text>开始设置</text>
+    </view>
+  </view>
+
+  <!-- 主内容 -->
+  <scroll-view class="scrollarea" scroll-y wx:if="{{!loading}}">
+    <!-- 顶部状态栏 -->
+    <view class="top-status">
+      <view class="status-left">
+        <text class="status-date">{{displayDate}}</text>
+        <text class="status-weekday">{{todayWeekDay}}</text>
+      </view>
+      <view class="status-right">
+        <view class="streak-badge">
+          <text class="streak-text num-mono">T+{{streakDays}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热量环 -->
+    <view class="ring-section" bindtap="onTapCalorieRing">
+      <calorie-ring
+        percent="{{ringPercent}}"
+        remainingKcal="{{remainingKcal}}"
+        intakeKcal="{{intakeKcal}}"
+        budgetKcal="{{budgetKcal}}"
+        exerciseKcal="{{exerciseKcal}}"
+        size="{{520}}"
+        lineWidth="{{32}}"
+      ></calorie-ring>
+    </view>
+
+    <!-- 两侧数据卡片 -->
+    <view class="side-cards">
+      <view class="side-left" bindtap="onTapSteps">
+        <stat-card
+          label="今日步数"
+          value="{{todaySteps}}"
+          unit="步"
+          color="#69F0AE"
+          showBreathe="{{true}}"
+        ></stat-card>
+      </view>
+      <view class="side-right" bindtap="onTapExerciseCard">
+        <stat-card
+          label="运动消耗"
+          value="{{exerciseKcal}}"
+          unit="kcal"
+          color="#FF9100"
+          showBreathe="{{true}}"
+        ></stat-card>
+      </view>
+    </view>
+
+    <!-- 步数消耗换算 -->
+    <view class="step-kcal-tip" wx:if="{{stepCalories > 0}}">
+      <text>步数额外消耗 </text>
+      <text class="num-mono" style="color: #69F0AE;">{{stepCalories}}</text>
+      <text> kcal</text>
+    </view>
+
+    <!-- 体重卡片 -->
+    <view class="weight-card card-glow" bindtap="onTapWeight">
+      <view class="weight-header">
+        <text class="weight-title">体重追踪</text>
+        <text class="weight-more">详情 ›</text>
+      </view>
+      <view class="weight-body" wx:if="{{currentWeight}}">
+        <view class="weight-values">
+          <text class="weight-current num-mono text-glow">{{currentWeight}}</text>
+          <text class="weight-unit"> kg</text>
+          <text class="weight-sep"> / </text>
+          <text class="weight-target num-mono">{{targetWeight || '--'}}</text>
+          <text class="weight-unit"> kg</text>
+        </view>
+        <view class="weight-trend" wx:if="{{weightTrendValues.length > 0}}">
+          <line-chart
+            labels="{{weightTrendLabels}}"
+            values="{{weightTrendValues}}"
+            targetLine="{{targetWeight}}"
+            height="{{150}}"
+            mini="{{true}}"
+            showGrid="{{false}}"
+          ></line-chart>
+        </view>
+      </view>
+      <view class="weight-empty" wx:else>
+        <text class="empty-hint">请录入体重</text>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 150rpx;"></view>
+  </scroll-view>
+
+  <!-- 浮动按钮 -->
+  <floating-button
+    expanded="{{fabExpanded}}"
+    bind:toggle="onFabToggle"
+    bind:select="onFabSelect"
+  ></floating-button>
+</view>

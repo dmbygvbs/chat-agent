@@ -1,0 +1,45 @@
+.hex-loading-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+}
+
+.hex-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hex-shape {
+  width: 80rpx; height: 92rpx;
+  background: var(--color-primary);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.hex-shape.inner {
+  position: absolute;
+  width: 60rpx; height: 69rpx;
+  background: #fff;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+.hex-shape:not(.inner) {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.hex-loading-text {
+  margin-top: 32rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}

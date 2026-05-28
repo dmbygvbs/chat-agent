@@ -1,0 +1,40 @@
+<view class="weight-input-mask {{visible ? 'show' : ''}}" bindtap="onClose">
+  <view class="weight-input-panel" catchtap="onPanelTap">
+    <text class="wi-title">输入重量</text>
+    <text class="wi-food-name">{{food.name}}</text>
+    <text class="wi-ref">每100g: {{food.kcal_per_100g}} kcal</text>
+    <view class="wi-display">
+      <text class="wi-value num-mono text-glow">{{weightStr || '0'}}</text>
+      <text class="wi-unit">克</text>
+    </view>
+    <view class="wi-estimate" wx:if="{{estimatedKcal > 0}}">
+      <text>≈ </text><text class="num-mono text-glow">{{estimatedKcal}}</text><text> kcal</text>
+    </view>
+    <view class="wi-keypad">
+      <view class="kp-row">
+        <view class="kp-key" data-digit="7" bindtap="onDigit"><text>7</text></view>
+        <view class="kp-key" data-digit="8" bindtap="onDigit"><text>8</text></view>
+        <view class="kp-key" data-digit="9" bindtap="onDigit"><text>9</text></view>
+      </view>
+      <view class="kp-row">
+        <view class="kp-key" data-digit="4" bindtap="onDigit"><text>4</text></view>
+        <view class="kp-key" data-digit="5" bindtap="onDigit"><text>5</text></view>
+        <view class="kp-key" data-digit="6" bindtap="onDigit"><text>6</text></view>
+      </view>
+      <view class="kp-row">
+        <view class="kp-key" data-digit="1" bindtap="onDigit"><text>1</text></view>
+        <view class="kp-key" data-digit="2" bindtap="onDigit"><text>2</text></view>
+        <view class="kp-key" data-digit="3" bindtap="onDigit"><text>3</text></view>
+      </view>
+      <view class="kp-row">
+        <view class="kp-key dot" bindtap="onDot"><text>.</text></view>
+        <view class="kp-key" data-digit="0" bindtap="onDigit"><text>0</text></view>
+        <view class="kp-key del" bindtap="onBackspace"><text>⌫</text></view>
+      </view>
+    </view>
+    <view class="wi-actions">
+      <view class="wi-btn cancel" bindtap="onClose"><text>取消</text></view>
+      <view class="wi-btn confirm {{weightStr ? 'active' : ''}}" bindtap="onConfirm"><text>确认添加</text></view>
+    </view>
+  </view>
+</view>

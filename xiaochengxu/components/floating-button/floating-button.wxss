@@ -1,0 +1,65 @@
+.fab-container {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(80rpx + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.fab-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.fab-btn {
+  width: 100rpx; height: 100rpx;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(110, 207, 143, 0.4);
+  position: relative; z-index: 2;
+}
+
+.fab-btn.active {
+  background: var(--color-warning);
+  box-shadow: 0 4rpx 20rpx rgba(255, 183, 77, 0.4);
+}
+
+.fab-icon {
+  color: #fff;
+  font-size: 48rpx; font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.fab-btn.active .fab-icon { transform: rotate(45deg); }
+
+.fab-menu {
+  position: absolute; bottom: 120rpx; right: 0;
+  opacity: 0; transform: translateY(20rpx);
+  pointer-events: none; transition: all 0.2s ease-out;
+}
+
+.fab-menu.show {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+
+.fab-menu-item {
+  display: flex; align-items: center; justify-content: flex-end;
+  margin-bottom: 20rpx;
+}
+
+.fab-menu-icon {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  margin-left: 16rpx; order: 2;
+}
+
+.fab-menu-label {
+  font-size: 24rpx; color: var(--color-text-primary);
+  background: #fff;
+  padding: 12rpx 24rpx; border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+}

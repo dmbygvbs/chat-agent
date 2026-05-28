@@ -1,0 +1,36 @@
+<view class="meal-card card-glow">
+  <view class="meal-header" bindtap="onToggle">
+    <view class="meal-title">
+      <text class="meal-label">{{mealLabel}}</text>
+      <text class="meal-kcal" wx:if="{{foods.length > 0}}">{{totalKcal}} kcal</text>
+    </view>
+    <view class="meal-toggle">
+      <text class="toggle-icon">{{expanded ? '▾' : '▸'}}</text>
+    </view>
+  </view>
+
+  <view class="meal-body" wx:if="{{expanded}}">
+    <view class="food-list" wx:if="{{foods.length > 0}}">
+      <view class="food-item" wx:for="{{foods}}" wx:key="id" bindtap="onFoodTap" data-food="{{item}}">
+        <view class="food-info">
+          <text class="food-name">{{item.food_name}}</text>
+          <text class="food-weight">{{item.weight_g}}g</text>
+        </view>
+        <view class="food-kcal-row">
+          <text class="food-kcal-val num-mono">{{item.kcal}}</text>
+          <text class="food-kcal-unit"> kcal</text>
+        </view>
+        <view class="food-delete" bindtap="onDeleteFood" data-id="{{item.id}}">
+          <text class="delete-icon">×</text>
+        </view>
+      </view>
+    </view>
+    <view class="food-empty" wx:else>
+      <text class="empty-text">暂无记录</text>
+    </view>
+    <view class="add-btn" bindtap="onAddFood">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加食物</text>
+    </view>
+  </view>
+</view>

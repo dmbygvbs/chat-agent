@@ -1,0 +1,3 @@
+<view class="calorie-ring" style="width: {{size}}rpx; height: {{size}}rpx;" bindtap="onTap">
+  <canvas type="2d" id="calorieCanvas" class="ring-canvas" style="width: {{size}}rpx; height: {{size}}rpx;"></canvas>
+</view>

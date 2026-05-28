@@ -1,0 +1,89 @@
+<view class="weight-detail-page">
+  <navigation-bar title="体重详情" back="{{true}}" color="#3D4C5C" background="#FFFFFF"></navigation-bar>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <!-- 图表区域 -->
+    <view class="chart-section card-glow" wx:if="{{chartValues.length > 0}}">
+      <line-chart
+        labels="{{chartLabels}}"
+        values="{{chartValues}}"
+        targetLine="{{targetLine}}"
+        predictionValues="{{predictionValues}}"
+        predictionLabels="{{predictionLabels}}"
+        height="{{420}}"
+        showGrid="{{true}}"
+      ></line-chart>
+    </view>
+    <view class="chart-empty card-glow" wx:else>
+      <text class="empty-text">暂无体重数据，请录入</text>
+    </view>
+
+    <!-- 统计行 -->
+    <view class="stats-row" wx:if="{{weightLogs.length > 0}}">
+      <view class="stat-item">
+        <text class="stat-num num-mono" style="color: #69F0AE;">{{totalLost}}</text>
+        <text class="stat-lbl">已减 kg</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num num-mono" style="color: #FF9100;">{{remaining}}</text>
+        <text class="stat-lbl">还差 kg</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num num-mono text-glow">{{progressPercent}}%</text>
+        <text class="stat-lbl">进度</text>
+      </view>
+      <view class="stat-item" wx:if="{{predictedDate}}">
+        <text class="stat-num num-mono" style="color: #B388FF; font-size: 22rpx;">{{predictedDate}}</text>
+        <text class="stat-lbl">预计达标</text>
+      </view>
+    </view>
+
+    <!-- 数据录入 -->
+    <view class="input-section card-glow">
+      <text class="section-title">记录体重</text>
+      <view class="input-row">
+        <view class="weight-input-wrap">
+          <input class="weight-input num-mono" type="digit" placeholder="体重" value="{{inputWeight}}" bindinput="onWeightInput" />
+          <text class="input-unit">kg</text>
+        </view>
+        <view class="date-picker-wrap">
+          <picker mode="date" value="{{inputDate}}" bindchange="onDateChange" end="{{todayDate}}">
+            <view class="date-picker">
+              <text>{{inputDate}}</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="record-btn" bindtap="onRecordWeight">
+        <text>记录</text>
+      </view>
+    </view>
+
+    <!-- 预测不足提示 -->
+    <view class="prediction-hint card-glow" wx:if="{{weightLogs.length > 0 && predictionInsufficient}}">
+      <text>需要至少7天数据才能预测达标日期（当前 {{weightLogs.length}} 天）</text>
+    </view>
+
+    <!-- 历史记录 -->
+    <view class="history-section" wx:if="{{weightLogs.length > 0}}">
+      <text class="section-label">历史记录</text>
+      <view class="history-item" wx:for="{{weightLogs}}" wx:key="id" wx:for-item="log" wx:for-index="idx">
+        <view class="history-left">
+          <text class="history-date">{{log.log_date}}</text>
+          <text class="history-change" wx:if="{{idx < weightLogs.length - 1}}" style="color: {{log.weight_kg - weightLogs[idx+1].weight_kg > 0 ? '#69F0AE' : '#FF5252'}}">
+            {{log.weight_kg - weightLogs[idx+1].weight_kg > 0 ? '↑' : '↓'}} {{(Math.abs(log.weight_kg - weightLogs[idx+1].weight_kg)).toFixed(1)}} kg
+          </text>
+        </view>
+        <view class="history-right">
+          <text class="history-weight num-mono">{{log.weight_kg}}</text>
+          <text class="history-unit"> kg</text>
+        </view>
+        <view class="history-del" data-id="{{log.id}}" bindtap="onDeleteWeight">
+          <text>×</text>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

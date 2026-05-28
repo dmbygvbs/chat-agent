@@ -1,0 +1,7 @@
+<view class="hex-loading-overlay" wx:if="{{visible}}">
+  <view class="hex-container">
+    <view class="hex-shape"></view>
+    <view class="hex-shape inner"></view>
+    <text class="hex-loading-text" wx:if="{{text}}">{{text}}</text>
+  </view>
+</view>

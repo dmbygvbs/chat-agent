@@ -1,0 +1,60 @@
+<view class="nutrient-bar">
+  <view class="nutrient-summary" bindtap="onToggle">
+    <view class="calorie-line">
+      <text class="summary-label">热量</text>
+      <view class="calorie-progress">
+        <view class="progress-bar" style="flex:1">
+          <view class="progress-fill carb" style="width: {{stats.intakeKcal / stats.budgetKcal * 100 > 100 ? 100 : stats.intakeKcal / stats.budgetKcal * 100}}%"></view>
+        </view>
+        <text class="calorie-text num-mono" style="{{stats.intakeKcal > stats.budgetKcal ? 'color: var(--color-warning)' : ''}}">
+          {{stats.intakeKcal || 0}}<text class="unit"> / {{stats.budgetKcal || 0}} kcal</text>
+        </text>
+      </view>
+    </view>
+
+    <view class="toggle-indicator">
+      <text class="toggle-icon">{{collapsed ? '▴' : '▾'}}</text>
+    </view>
+  </view>
+
+  <view class="nutrient-detail" wx:if="{{!collapsed}}">
+    <view class="macro-row">
+      <view class="macro-info">
+        <text class="macro-dot carb-dot"></text>
+        <text class="macro-name">碳水</text>
+      </view>
+      <view class="macro-bar-wrap">
+        <view class="progress-bar">
+          <view class="progress-fill carb" style="width: {{(stats.carbG || 0) / (stats.targetCarbG || 1) * 100 > 100 ? 100 : (stats.carbG || 0) / (stats.targetCarbG || 1) * 100}}%"></view>
+        </view>
+      </view>
+      <text class="macro-val num-mono">{{stats.carbG || 0}} / {{stats.targetCarbG || 0}}g</text>
+    </view>
+
+    <view class="macro-row">
+      <view class="macro-info">
+        <text class="macro-dot protein-dot"></text>
+        <text class="macro-name">蛋白</text>
+      </view>
+      <view class="macro-bar-wrap">
+        <view class="progress-bar">
+          <view class="progress-fill protein" style="width: {{(stats.proteinG || 0) / (stats.targetProteinG || 1) * 100 > 100 ? 100 : (stats.proteinG || 0) / (stats.targetProteinG || 1) * 100}}%"></view>
+        </view>
+      </view>
+      <text class="macro-val num-mono">{{stats.proteinG || 0}} / {{stats.targetProteinG || 0}}g</text>
+    </view>
+
+    <view class="macro-row">
+      <view class="macro-info">
+        <text class="macro-dot fat-dot"></text>
+        <text class="macro-name">脂肪</text>
+      </view>
+      <view class="macro-bar-wrap">
+        <view class="progress-bar">
+          <view class="progress-fill fat" style="width: {{(stats.fatG || 0) / (stats.targetFatG || 1) * 100 > 100 ? 100 : (stats.fatG || 0) / (stats.targetFatG || 1) * 100}}%"></view>
+        </view>
+      </view>
+      <text class="macro-val num-mono">{{stats.fatG || 0}} / {{stats.targetFatG || 0}}g</text>
+    </view>
+  </view>
+</view>

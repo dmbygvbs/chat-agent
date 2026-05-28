@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"d:/xiangmu/dianshangzhinengti/backend/app/api\" \"d:/xiangmu/dianshangzhinengti/backend/app/services\" \"d:/xiangmu/dianshangzhinengti/backend/app/schemas\")"
+    ],
+    "additionalDirectories": [
+      "d:\\xiangmu\\dianshangzhinengti\\backend\\app"
+    ]
+  }
+}

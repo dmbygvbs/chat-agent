@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "calorie-ring": "/components/calorie-ring/calorie-ring",
+    "stat-card": "/components/stat-card/stat-card",
+    "floating-button": "/components/floating-button/floating-button",
+    "line-chart": "/components/line-chart/line-chart",
+    "hex-loading": "/components/hex-loading/hex-loading"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "date-switcher": "/components/date-switcher/date-switcher",
+    "meal-card": "/components/meal-card/meal-card",
+    "food-search": "/components/food-search/food-search",
+    "weight-input": "/components/weight-input/weight-input",
+    "nutrient-bar": "/components/nutrient-bar/nutrient-bar",
+    "exercise-form": "/components/exercise-form/exercise-form"
+  }
+}

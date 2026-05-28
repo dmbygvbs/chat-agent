@@ -1,0 +1,100 @@
+.nutrient-bar {
+  background: #fff;
+  border-top: 1rpx solid var(--color-border);
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.nutrient-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calorie-line {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  margin-right: 12rpx;
+  width: 48rpx;
+}
+
+.calorie-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.calorie-text {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  margin-left: 12rpx;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.calorie-text .unit {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+  font-weight: normal;
+}
+
+.toggle-indicator {
+  margin-left: 12rpx;
+}
+
+.toggle-icon {
+  color: var(--color-text-secondary);
+  font-size: 20rpx;
+}
+
+.nutrient-detail {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.macro-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.macro-info {
+  display: flex;
+  align-items: center;
+  width: 80rpx;
+}
+
+.macro-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.carb-dot { background: #6ECF8F; }
+.protein-dot { background: #C4A6FF; }
+.fat-dot { background: #7EB8FF; }
+
+.macro-name {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.macro-bar-wrap {
+  flex: 1;
+  margin: 0 12rpx;
+}
+
+.macro-val {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}

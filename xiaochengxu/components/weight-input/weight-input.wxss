@@ -1,0 +1,37 @@
+.weight-input-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 300;
+}
+.weight-input-mask.show { opacity: 1; pointer-events: auto; }
+.weight-input-panel {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: #fff; border-radius: 32rpx 32rpx 0 0;
+  padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center;
+  transform: translateY(20rpx); transition: transform 0.25s;
+  box-shadow: 0 -4rpx 24rpx rgba(0,0,0,0.08);
+}
+.weight-input-mask.show .weight-input-panel { transform: translateY(0); }
+.wi-title { font-size: 26rpx; color: var(--color-text-secondary); }
+.wi-food-name { font-size: 32rpx; font-weight: 600; color: var(--color-text-primary); margin-top: 8rpx; }
+.wi-ref { font-size: 22rpx; color: var(--color-text-secondary); margin-top: 4rpx; }
+.wi-display { display: flex; align-items: baseline; margin: 24rpx 0 0; }
+.wi-value { font-size: 60rpx; min-width: 80rpx; text-align: center; color: var(--color-primary); }
+.wi-unit { font-size: 32rpx; color: var(--color-text-secondary); margin-left: 8rpx; }
+.wi-estimate { font-size: 24rpx; color: var(--color-text-secondary); margin-top: 8rpx; }
+.wi-keypad { width: 100%; max-width: 500rpx; margin-top: 24rpx; }
+.kp-row { display: flex; justify-content: center; margin-bottom: 12rpx; }
+.kp-key {
+  width: 140rpx; height: 88rpx; display: flex; align-items: center; justify-content: center;
+  background: #F5F6FA; border-radius: 16rpx;
+  margin: 0 8rpx; font-size: 36rpx; color: var(--color-text-primary);
+  font-weight: 500;
+}
+.kp-key:active { background: #E8F5EC; }
+.kp-key.del { font-size: 28rpx; }
+.wi-actions { display: flex; width: 100%; margin-top: 20rpx; gap: 16rpx; }
+.wi-btn { flex: 1; text-align: center; padding: 20rpx; border-radius: 16rpx; font-size: 28rpx; }
+.wi-btn.cancel { background: #F5F6FA; color: var(--color-text-secondary); }
+.wi-btn.confirm { background: #E0F5E6; color: var(--color-primary); }
+.wi-btn.confirm.active { background: var(--color-primary); color: #fff; font-weight: 600; }

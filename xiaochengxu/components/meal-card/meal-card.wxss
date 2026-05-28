@@ -1,0 +1,118 @@
+.meal-card {
+  margin: 12rpx 16rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.meal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 28rpx;
+}
+
+.meal-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.meal-kcal {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  margin-left: 16rpx;
+  font-weight: 500;
+}
+
+.toggle-icon {
+  color: var(--color-text-secondary);
+  font-size: 24rpx;
+}
+
+.meal-body {
+  border-top: 1rpx solid var(--color-border);
+  padding: 16rpx 0;
+}
+
+.food-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 28rpx;
+}
+
+.food-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.food-name {
+  font-size: 26rpx;
+  color: var(--color-text-primary);
+}
+
+.food-weight {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  margin-top: 4rpx;
+}
+
+.food-kcal-row {
+  margin-right: 16rpx;
+}
+
+.food-kcal-val {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.food-kcal-unit {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+}
+
+.food-delete {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  color: var(--color-danger);
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.food-empty {
+  padding: 24rpx;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx;
+  margin: 0 28rpx;
+  border: 1rpx dashed var(--color-primary);
+  border-radius: 14rpx;
+}
+
+.add-icon {
+  color: var(--color-primary);
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.add-text {
+  color: var(--color-primary);
+  font-size: 24rpx;
+}

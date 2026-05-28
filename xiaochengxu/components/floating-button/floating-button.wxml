@@ -1,0 +1,16 @@
+<view class="fab-container">
+  <view class="fab-backdrop" wx:if="{{expanded}}" bindtap="onBackdrop"></view>
+  <view class="fab-menu {{expanded ? 'show' : ''}}">
+    <view class="fab-menu-item" data-action="diet" bindtap="onSelect">
+      <view class="fab-menu-icon"><text>🍽</text></view>
+      <text class="fab-menu-label">记录饮食</text>
+    </view>
+    <view class="fab-menu-item" data-action="exercise" bindtap="onSelect">
+      <view class="fab-menu-icon"><text>🏃</text></view>
+      <text class="fab-menu-label">记录运动</text>
+    </view>
+  </view>
+  <view class="fab-btn {{expanded ? 'active' : ''}}" bindtap="onToggle">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

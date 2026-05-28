@@ -1,0 +1,8 @@
+.calorie-ring {
+  position: relative;
+  margin: 0 auto;
+}
+.ring-canvas {
+  width: 100%;
+  height: 100%;
+}
